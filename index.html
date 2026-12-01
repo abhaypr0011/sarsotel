@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kacchi Ghani Sarso Ka Tel — ₹240 / Kg</title>
+  <style>
+    :root {
+      --bg: #fdfaf3;
+      --surface: #ffffff;
+      --primary: #b45309;
+      --primary-dark: #92400e;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .badge {
+      background: #fef3c7;
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #fde68a;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .product-visual {
+      background: linear-gradient(145deg, #fef9c3, #fde047 65%, #ca8a04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .bottle-art {
+      width: 110px;
+      height: 190px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid var(--primary-dark);
+      border-radius: 24px 24px 14px 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1rem;
+      box-shadow: 0 12px 24px rgba(146, 64, 14, 0.2);
+      margin-bottom: 1.25rem;
+    }
+
+    .bottle-art::before {
+      content: "";
+      position: absolute;
+      top: -22px;
+      width: 44px;
+      height: 22px;
+      background: var(--primary-dark);
+      border-radius: 6px 6px 0 0;
+    }
+
+    .visual-note {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #422006;
+    }
+
+    .product-details {
+      padding: 2rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      padding: 0.85rem 1rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .unit {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .features {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .features li::before {
+      content: "✓ ";
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .qty-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .qty-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .qty-btn {
+      padding: 0.6rem 0.75rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .qty-btn.active {
+      border-color: var(--primary);
+      background: #fef3c7;
+      color: var(--primary-dark);
+    }
+
+    .total-line {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .buy-btn {
+      width: 100%;
+      padding: 0.95rem 1.25rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .buy-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 420px;
+      width: 100%;
+      padding: 1.75rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .field {
+      margin-bottom: 0.9rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .cancel-btn {
+      flex: 1;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .confirm-btn {
+      flex: 2;
+      padding: 0.7rem;
+      border: none;
+      background: var(--whatsapp);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .confirm-btn:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .helper-note {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 2rem 1rem;
+    }
+
+    @media (max-width: 760px) {
+      .product-card {
+        grid-template-columns: 1fr;
+      }
+
+      .product-details {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Shudh Ghani Store</div>
+    <div class="badge">Sarso Ka Tel • ₹240 / Kilo</div>
+  </header>
+
+  <main class="container">
+    <section class="product-card">
+      <div class="product-visual">
+        <div class="bottle-art">SARSO<br />OIL</div>
+        <div class="visual-note">100% Kacchi Ghani • Pure Mustard Oil</div>
+      </div>
+
+      <div class="product-details">
+        <div>
+          <h1>Shudh Kacchi Ghani Sarso Ka Tel</h1>
+          <p class="subtitle">
+            Taaza sarso ke beej se nikala gaya shudh tel — khana banane aur achar ke liye behtareen.
+          </p>
+
+          <div class="price-box">
+            <span class="price">₹240</span>
+            <span class="unit">/ kilo (1 kg)</span>
+          </div>
+
+          <ul class="features">
+            <li>100% shudh sarso ka tel</li>
+            <li>Teekhi aroma aur natural golden rang</li>
+            <li>Seedha ₹240 per kg ke hisab se calculation</li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="qty-label">Matra (Quantity) chunein:</span>
+          <div class="qty-options" id="qtyOptions">
+            <button type="button" class="qty-btn active" data-kg="1">1 Kg (₹240)</button>
+            <button type="button" class="qty-btn" data-kg="2">2 Kg (₹480)</button>
+            <button type="button" class="qty-btn" data-kg="3">3 Kg (₹720)</button>
+            <button type="button" class="qty-btn" data-kg="4">4 Kg (₹960)</button>
+            <button type="button" class="qty-btn" data-kg="5">5 Kg (₹1,200)</button>
+            <button type="button" class="qty-btn" data-kg="10">10 Kg (₹2,400)</button>
+          </div>
+
+          <div class="total-line" id="totalDisplay">Kul Rakam: ₹240 (1 Kilo)</div>
+          <button type="button" class="buy-btn" id="openOrderBtn">Abhi Order Karein</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <h2>WhatsApp Order Details</h2>
+      <p id="modalSummary">Product: Shudh Kacchi Ghani Sarso Ka Tel • 1 Kilo — ₹240</p>
+
+      <form id="orderForm">
+        <div class="field">
+          <label for="customerName">Aapka Naam</label>
+          <input type="text" id="customerName" required placeholder="Jaise: Rahul Sharma" />
+        </div>
+        <div class="field">
+          <label for="customerPhone">Aapka Mobile Number</label>
+          <input type="tel" id="customerPhone" required placeholder="10-digit number" />
+        </div>
+        <div class="field">
+          <label for="customerAddress">Delivery Pata</label>
+          <input type="text" id="customerAddress" required placeholder="Ghar ka pata aur pin code" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="closeModalBtn">Band Karein</button>
+          <button type="submit" class="confirm-btn">WhatsApp Par Order Bhejein</button>
+        </div>
+
+        <p class="helper-note">
+          Button dabate hi order message aapke WhatsApp par `+91 9538507839` ke liye taiyar ho jayega.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Shudh Ghani Store • Sarso Ka Tel — ₹240 / Kilo
+  </footer>
+
+  <script>
+    const PRICE_PER_KG = 240;
+    const WHATSAPP_NUMBER = "919538507839";
+    let selectedKg = 1;
+
+    const qtyButtons = document.querySelectorAll(".qty-btn");
+    const totalDisplay = document.getElementById("totalDisplay");
+    const modal = document.getElementById("orderModal");
+    const modalSummary = document.getElementById("modalSummary");
+    const openOrderBtn = document.getElementById("openOrderBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const orderForm = document.getElementById("orderForm");
+
+    function updateTotal() {
+      const total = selectedKg * PRICE_PER_KG;
+      totalDisplay.textContent = `Kul Rakam: ₹${total.toLocaleString("en-IN")} (${selectedKg} Kilo)`;
+      modalSummary.textContent = `Product: Shudh Kacchi Ghani Sarso Ka Tel • ${selectedKg} Kilo — ₹${total.toLocaleString("en-IN")}`;
+    }
+
+    qtyButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        qtyButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedKg = Number(btn.dataset.kg);
+        updateTotal();
+      });
+    });
+
+    openOrderBtn.addEventListener("click", () => {
+      updateTotal();
+      modal.classList.add("open");
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const totalAmount = (selectedKg * PRICE_PER_KG).toLocaleString("en-IN");
+
+      const message = [
+        "*Naya Sarso Ka Tel Order*",
+        "• *Product:* Shudh Kacchi Ghani Sarso Ka Tel",
+        "• *Rate:* ₹240 / Kilo",
+        `• *Matra:* ${selectedKg} Kilo`,
+        `• *Kul Rakam:* ₹${totalAmount}`,
+        "",
+        "*Customer Details:*",
+        `• *Naam:* ${name}`,
+        `• *Phone:* ${phone}`,
+        `• *Pata:* ${address}`
+      ].join("\n");
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      modal.classList.remove("open");
+      orderForm.reset();
+    });
+  </script>
+</body>
+</html>
